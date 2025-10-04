@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Identification des besoins fondamentaux</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 50px;
+        }
+
+        .section h2 {
+            color: #667eea;
+            margin-bottom: 25px;
+            font-size: 2em;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .intro-text {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+            border-left: 5px solid #667eea;
+        }
+
+        .models-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 40px;
+            margin-top: 30px;
+        }
+
+        .model-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .model-card h3 {
+            color: #764ba2;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .model-intro {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            text-align: center;
+            font-style: italic;
+        }
+
+        .pyramid {
+            margin: 30px 0;
+        }
+
+        .pyramid-level {
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            border-left: 5px solid;
+            transition: all 0.3s ease;
+        }
+
+        .pyramid-level:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .level-1 { border-left-color: #ffc107; }
+        .level-2 { border-left-color: #ff9800; }
+        .level-3 { border-left-color: #ff5722; }
+        .level-4 { border-left-color: #e91e63; }
+        .level-5 { border-left-color: #9c27b0; }
+
+        .pyramid-level h4 {
+            font-size: 1.3em;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+
+        .pyramid-level p {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .besoins-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .besoin-item {
+            background: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .besoin-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .besoin-number {
+            background: #667eea;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .besoin-text {
+            font-size: 1.05em;
+            color: #2c3e50;
+        }
+
+        .note {
+            background: #fff3cd;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #ffc107;
+            margin-top: 25px;
+        }
+
+        .note p {
+            margin: 0;
+            color: #856404;
+        }
+
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 0;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        @media (max-width: 768px) {
+            .models-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .besoins-list {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 Les besoins fondamentaux</h1>
+            <p class="subtitle">Abraham Maslow & Virginia Henderson</p>
+        </header>
+
+        <div class="content">
+            <div class="models-container">
+                <!-- MASLOW -->
+                <div class="model-card">
+                    <h3>🧠 Abraham Maslow</h3>
+                    <div class="model-intro">
+                        <p>Maslow a classé les besoins humains en 5 niveaux hiérarchiques dans une pyramide. On ne peut satisfaire les besoins supérieurs que si les besoins inférieurs sont comblés.</p>
+                    </div>
+
+                    <div class="pyramid">
+                        <div class="pyramid-level level-5">
+                            <h4>5. Besoins d'accomplissement de soi</h4>
+                            <p>Se réaliser, développer son potentiel, atteindre ses objectifs personnels</p>
+                        </div>
+
+                        <div class="pyramid-level level-4">
+                            <h4>4. Besoins d'estime</h4>
+                            <p>Être reconnu, valorisé, avoir confiance en soi</p>
+                        </div>
+
+                        <div class="pyramid-level level-3">
+                            <h4>3. Besoins d'appartenance</h4>
+                            <p>Avoir des relations sociales, être aimé, faire partie d'un groupe</p>
+                        </div>
+
+                        <div class="pyramid-level level-2">
+                            <h4>2. Besoins de sécurité</h4>
+                            <p>Être en sécurité physiquement et psychologiquement (logement, emploi, santé)</p>
+                        </div>
+
+                        <div class="pyramid-level level-1">
+                            <h4>1. Besoins physiologiques</h4>
+                            <p>Manger, boire, dormir, respirer, se réchauffer</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HENDERSON -->
+                <div class="model-card">
+                    <h3>💚 Virginia Henderson</h3>
+                    <div class="model-intro">
+                        <p>Virginia Henderson a identifié 14 besoins fondamentaux pour évaluer l'autonomie d'une personne dans le cadre des soins.</p>
+                    </div>
+
+                    <div class="besoins-list">
+                        <div class="besoin-item">
+                            <div class="besoin-number">1</div>
+                            <div class="besoin-text">Respirer</div>
+                        </div>
+                        <div class="besoin-item">
+                            <div class="besoin-number">2</div>
+                            <div class="besoin-text">Boire et manger</div>
+                        </div>
+                        <div class="besoin-item">
+                            <div class="besoin-number">3</div>
+                            <div class="besoin-text">Éliminer (urines, selles)</div>
+                        </div>
+                        <div class="besoin-item">
+                            <div class="besoin-number">4</div>
+                            <div class="besoin-text">Se mouvoir et maintenir une bonne posture</div>
+                        </div>
+                        <div class="besoin-item">
+                            <div class="besoin-number">5</div>
+                            <div class="besoin-text">Dormir et se reposer</div>
+                        </div>
+                        <div class="besoin-item">
+                            <div class="besoin-number">6</div>
+                            <div class="besoin-text">Se vêtir et se dévêtir</div>
+                        </div>
+                        <div class="besoin-item">
+                            <div class="besoin-number">7</div>
+                            <div class="besoin-text">Maintenir la température du corps</div>
+                        </div>
+                        <div class="besoin-item">
+                            <div class="besoin-number">8</div>
+                            <div class="besoin-text">Être propre, soigné et protéger ses téguments</div>
+                        </div>
+                        <div class="besoin-item">
+                            <div class="besoin-number">9</div>
+                            <div class="besoin-text">Éviter les dangers</div>
+                        </div>
+                        <div class="besoin-item">
+                            <div class="besoin-number">10</div>
+                            <div class="besoin-text">Communiquer avec les autres</div>
+                        </div>
+                        <div class="besoin-item">
+                            <div class="besoin-number">11</div>
+                            <div class="besoin-text">Agir selon ses croyances et ses valeurs</div>
+                        </div>
+                        <div class="besoin-item">
+                            <div class="besoin-number">12</div>
+                            <div class="besoin-text">S'occuper en vue de se réaliser</div>
+                        </div>
+                        <div class="besoin-item">
+                            <div class="besoin-number">13</div>
+                            <div class="besoin-text">Se recréer (loisirs, détente)</div>
+                        </div>
+                        <div class="besoin-item">
+                            <div class="besoin-number">14</div>
+                            <div class="besoin-text">Apprendre (s'instruire, se développer)</div>
+                        </div>
+                    </div>
+
+                    <div class="note">
+                        <p><strong>📌 Application pratique :</strong> Ces besoins servent à évaluer le niveau d'autonomie et à adapter les soins en fonction des capacités de la personne.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="nav-buttons">
+                <a href="https://romhappy.github.io/irts" class="btn">🏠 Retour à l'accueil</a>
+            </div>
+        </div>
+
+        <footer>
+            <p>📚 Ressource pédagogique pour les étudiants | 2025</p>
+        </footer>
+    </div>
+</body>
+</html>
